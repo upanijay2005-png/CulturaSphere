@@ -1,0 +1,78 @@
+﻿@model CulturaSphere.Models.Inquiry
+
+@{
+    ViewData["Title"] = "Send Inquiry";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-5">
+        <h2 class="mb-4 text-center">Contact Us</h2>
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Inquiry Type</label>
+                <select asp-for="InquiryCategory" class="form-control" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="Membership">About Membership</option>
+                    <option value="Event">About Event</option>
+                </select>
+                <span asp-validation-for="InquiryCategory" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3" id="eventSection" style="display:none;">
+                <label class="form-label">Event</label>
+                <select asp-for="EventId" asp-items="ViewBag.EventId" class="form-control">
+                    <option value="">-- Select Event --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Your Name</label>
+                <input asp-for="Name" class="form-control" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Subject</label>
+                <input asp-for="Subject" class="form-control" required />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea asp-for="Message" class="form-control" rows="5" required></textarea>
+                <span asp-validation-for="Message" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Submit Inquiry
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        const typeSelect = document.querySelector("[name='InquiryCategory']");
+        const eventSection = document.getElementById("eventSection");
+
+        typeSelect.addEventListener("change", function () {
+            if (this.value === "Event") {
+                eventSection.style.display = "block";
+            } else {
+                eventSection.style.display = "none";
+            }
+        });
+    </script>
+}
+}

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CulturaSphere.Models.Booking>
+
+<h2>My Booking History</h2>
+
+@if (!Model.Any())
+{
+    <p>You have not made any bookings yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Tickets</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Event.Title</td>
+                    <td>@booking.BookingDate.ToString("dd MMM yyyy")</td>
+                    <td>Rs. @booking.TotalAmount.ToString("N2")</td>
+                    <td>@booking.Status</td>
+                    <td>
+                        @foreach (var ticket in booking.Tickets)
+                        {
+                            <div>
+                                @ticket.SeatType.TypeName - @ticket.Quantity
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

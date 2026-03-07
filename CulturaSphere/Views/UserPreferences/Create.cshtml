@@ -1,0 +1,18 @@
+﻿<h2>Select Preferred Category</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>Select Category</label>
+        <select name="categoryId" class="form-control"
+                asp-items="ViewBag.Categories">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Preference
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>

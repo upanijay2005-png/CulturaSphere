@@ -1,0 +1,69 @@
+﻿@model CulturaSphere.Models.Inquiry
+
+@{
+    ViewData["Title"] = "Respond to Inquiry";
+}
+
+<h2 class="mb-4">Respond to Inquiry</h2>
+
+<hr />
+
+<div class="card mb-4 p-3">
+    <h5>Original Inquiry</h5>
+
+    <div class="mb-2">
+        <strong>Category:</strong> @Model.InquiryCategory
+    </div>
+
+    <div class="mb-2">
+        <strong>Name:</strong> @Model.Name
+    </div>
+
+    <div class="mb-2">
+        <strong>Email:</strong> @Model.Email
+    </div>
+
+    <div class="mb-2">
+        <strong>Subject:</strong> @Model.Subject
+    </div>
+
+    <div class="mb-2">
+        <strong>Message:</strong>
+        <div class="border p-2 bg-light">
+            @Model.Message
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <strong>Submitted On:</strong> @Model.CreatedAt
+    </div>
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="InquiryId" />
+
+    <div class="form-group mb-3">
+        <label class="fw-bold">Admin Response</label>
+        <textarea asp-for="AdminResponse"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Write your response here..."></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="fw-bold">Status</label>
+        <select asp-for="Status" class="form-control">
+            <option>Pending</option>
+            <option>Responded</option>
+            <option>Closed</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Send Response
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary ms-2">
+        Cancel
+    </a>
+</form>

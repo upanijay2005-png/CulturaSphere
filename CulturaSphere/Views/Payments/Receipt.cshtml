@@ -1,0 +1,102 @@
+﻿@model CulturaSphere.Models.Booking
+
+@{
+    ViewData["Title"] = "Payment Receipt";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-success text-white text-center">
+            <h2 class="mb-0">Payment Successful 🎉</h2>
+            <small>Your booking has been confirmed</small>
+        </div>
+
+        <div class="card-body p-5">
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5>Booking Details</h5>
+                    <p><strong>Booking ID:</strong> #@Model.BookingId</p>
+                    <p><strong>Status:</strong> @Model.Status</p>
+                    <p><strong>Total Paid:</strong> Rs. @Model.TotalAmount.ToString("N2")</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Payment Information</h5>
+
+                    @if (Model.Payment != null)
+                    {
+                        <p><strong>Transaction ID:</strong> @Model.Payment.TransactionId</p>
+                        <p><strong>Payment Method:</strong> @Model.Payment.PaymentMethod</p>
+                        <p><strong>Date:</strong> @Model.Payment.PaymentDate.ToString("dd MMM yyyy hh:mm tt")</p>
+
+                        @if (!string.IsNullOrEmpty(Model.Payment.CardNumber))
+                        {
+                            <p><strong>Card Ending:</strong> ****@Model.Payment.CardNumber</p>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-danger">Payment information not available.</p>
+                    }
+                </div>
+            </div>
+
+            <hr />
+
+            <h4 class="mb-3">🎟 Ticket Summary</h4>
+
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Seat Type</th>
+                        <th>Quantity</th>
+                        <th>Price Per Seat</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ticket in Model.Tickets)
+                    {
+                        <tr>
+                            <td>@ticket.SeatType.TypeName</td>
+                            <td>@ticket.Quantity</td>
+                            <td>Rs. @ticket.SeatType.Price.ToString("N2")</td>
+                            <td>
+                                Rs. @( (ticket.SeatType.Price * ticket.Quantity).ToString("N2") )
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="text-end mt-3">
+                <h5>
+                    Grand Total:
+                    <span class="text-success">
+                        Rs. @Model.TotalAmount.ToString("N2")
+                    </span>
+                </h5>
+            </div>
+
+            <hr />
+
+            <div class="text-center mt-4">
+                <button onclick="window.print()" class="btn btn-outline-dark me-2">
+                    Print Receipt
+                </button>
+
+                <a asp-controller="Events"
+                   asp-action="Details"
+                   asp-route-id="@Model.EventId"
+                   class="btn btn-primary">
+                    Back to Event
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

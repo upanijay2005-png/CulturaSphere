@@ -1,0 +1,114 @@
+﻿@model IEnumerable<CulturaSphere.Models.Event>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section text-center">
+    <div class="hero-overlay">
+        <div class="container hero-content">
+
+            <h1 class="display-4 fw-bold">Discover Cultural Events</h1>
+
+            <p class="lead">
+                Concerts • Theatre • Exhibitions • Workshops
+            </p>
+
+            <div class="hero-buttons">
+                <a asp-controller="Events"
+                   asp-action="Index"
+                   class="btn btn-primary btn-lg me-3">
+                    Browse Events
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-outline-light btn-lg">
+                    Join as Member
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="container mt-5">
+
+    <h2 class="section-title text-center">
+        Upcoming Events
+    </h2>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card event-card h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @item.Title
+                        </h5>
+
+                        <p class="event-date">
+                            @item.EventDate.ToString("dd MMM yyyy")
+                        </p>
+
+                        <p class="card-text">
+                            @item.Description
+                        </p>
+
+                        <a asp-controller="Events"
+                           asp-action="Details"
+                           asp-route-id="@item.EventId"
+                           class="btn btn-outline-primary w-100">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-md-4 feature-box">
+                <h4>🎟 Easy Booking</h4>
+                <p>
+                    Reserve tickets instantly through our secure booking system.
+                </p>
+            </div>
+
+            <div class="col-md-4 feature-box">
+                <h4>⭐ Member Reviews</h4>
+                <p>
+                    Share experiences and explore community event ratings.
+                </p>
+            </div>
+
+            <div class="col-md-4 feature-box">
+                <h4>📍 Smart Search</h4>
+                <p>
+                    Find events by category, venue, price, and date.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

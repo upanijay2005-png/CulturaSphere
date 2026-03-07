@@ -1,0 +1,139 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f6f8fb;
+}
+
+
+/* NAVBAR */
+
+.custom-navbar {
+    background: linear-gradient(90deg,#141e30,#243b55);
+}
+
+.navbar-brand {
+    font-size: 22px;
+}
+
+
+/* HERO SECTION */
+
+.hero-section {
+    height: 450px;
+    background-image: url('https://images.unsplash.com/photo-1505236858219-8359eb29e329');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+}
+
+.hero-overlay {
+    background: rgba(0,0,0,0.55);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-buttons .btn {
+    padding: 12px 30px;
+    font-size: 18px;
+}
+
+
+/* SECTION TITLE */
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+
+/* EVENT CARDS */
+
+.event-card {
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: white;
+}
+
+    .event-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+.event-date {
+    font-size: 14px;
+    color: #888;
+}
+
+
+/* SEARCH FILTER CARD */
+
+.card {
+    border-radius: 10px;
+}
+
+
+/* FEATURES */
+
+.features-section {
+    background: white;
+    padding: 60px 0;
+    margin-top: 40px;
+}
+
+.feature-box h4 {
+    margin-bottom: 10px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #141e30;
+    color: white;
+    padding: 40px 0;
+    margin-top: 50px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        color: #ddd;
+        text-decoration: none;
+    }
+
+        .footer-links a:hover {
+            color: white;
+        }
+.login-card {
+    width: 420px;
+    border-radius: 12px;
+}
+
+    .login-card h2 {
+        font-weight: 600;
+    }
+
+    .login-card input,
+    .login-card select {
+        border-radius: 6px;
+    }
+
+    .login-card button {
+        padding: 10px;
+        font-size: 16px;
+    }

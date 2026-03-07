@@ -1,0 +1,38 @@
+﻿@model IEnumerable<CulturaSphere.Models.UserPreference>
+
+<h2>My Preferred Categories</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Add Preference
+</a>
+
+@if (!Model.Any())
+{
+    <p>No preferences added yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pref in Model)
+            {
+                <tr>
+                    <td>@pref.Category.Name</td>
+                    <td>
+                        <a asp-action="Delete"
+                           asp-route-id="@pref.UserPreferenceId"
+                           class="btn btn-danger btn-sm">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,150 @@
+﻿@model IEnumerable<CulturaSphere.Models.Event>
+
+@{
+    ViewData["Title"] = "Browse Events";
+}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4 text-center">Browse Events</h1>
+
+    <form method="get" class="card p-4 mb-5 shadow-sm">
+
+        <div class="row g-2">
+
+            <div class="col-md-3">
+                <input type="text"
+                       name="searchString"
+                       value="@ViewBag.SearchString"
+                       class="form-control"
+                       placeholder="Search events..." />
+            </div>
+
+            <div class="col-md-2">
+                <select name="categoryId"
+                        class="form-select"
+                        asp-items="ViewBag.Categories">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="venueId"
+                        class="form-select"
+                        asp-items="ViewBag.Venues">
+                    <option value="">All Venues</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <input type="date"
+                       name="startDate"
+                       value="@ViewBag.StartDate"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="date"
+                       name="endDate"
+                       value="@ViewBag.EndDate"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="number"
+                       name="minPrice"
+                       value="@ViewBag.MinPrice"
+                       class="form-control"
+                       placeholder="Min Price" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="number"
+                       name="maxPrice"
+                       value="@ViewBag.MaxPrice"
+                       class="form-control"
+                       placeholder="Max Price" />
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            var isFull = item.SeatTypes != null &&
+            item.SeatTypes.Any() &&
+            item.SeatTypes.All(s => s.AvailableSeats <= 0);
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card event-card h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h5 class="card-title">@item.Title</h5>
+
+                        <p class="event-date">
+                            📅 @item.EventDate.ToString("dd MMM yyyy")
+                        </p>
+
+                        <p class="text-muted">
+                            📍 @item.Venue?.Name
+                        </p>
+
+                        <p class="text-muted">
+                            🎭 @item.Category?.Name
+                        </p>
+
+                        <p class="fw-bold">
+                            Rs. @item.BasePrice.ToString("N2")
+                        </p>
+
+                        @if (isFull)
+                        {
+                            <span class="badge bg-danger mb-2">Sold Out</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success mb-2">Available</span>
+                        }
+
+                        <div class="mt-auto">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.EventId"
+                               class="btn btn-primary w-100">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No events found.
+        </div>
+    }
+
+</div>

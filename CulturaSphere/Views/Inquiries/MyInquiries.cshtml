@@ -1,0 +1,74 @@
+﻿@model IEnumerable<CulturaSphere.Models.Inquiry>
+
+@{
+    ViewData["Title"] = "My Inquiries";
+}
+
+<h2 class="mb-4">My Inquiries</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not submitted any inquiries yet.
+    </div>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Category</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Event</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.InquiryCategory</td>
+
+                    <td>
+                        <strong>@item.Subject</strong>
+
+                        @if (item.Status == "Responded" && !string.IsNullOrEmpty(item.AdminResponse))
+                        {
+                            <div class="mt-2 p-2 border rounded bg-light">
+                                <strong class="text-success">Admin Response:</strong>
+                                <p class="mb-1">@item.AdminResponse</p>
+
+                                @if (item.RespondedAt != null)
+                                {
+                                    <small class="text-muted">
+                                        Replied on @item.RespondedAt.Value.ToString("dd MMM yyyy hh:mm tt")
+                                    </small>
+                                }
+                            </div>
+                        }
+                    </td>
+
+                    <td>
+                        @if (item.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else if (item.Status == "Responded")
+                        {
+                            <span class="badge bg-success">Responded</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@item.Status</span>
+                        }
+                    </td>
+
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+
+                    <td>@(item.Event != null ? item.Event.Title : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
