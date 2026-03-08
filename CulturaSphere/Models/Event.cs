@@ -32,7 +32,7 @@ namespace CulturaSphere.Models
 
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
 
-        // 🔥 DO NOT MARK REQUIRED
+       
         public ICollection<SeatType> SeatTypes { get; set; } = new List<SeatType>();
     }
 }

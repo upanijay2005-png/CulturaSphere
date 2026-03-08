@@ -20,9 +20,7 @@ namespace CulturaSphere.Controllers
             _context = context;
         }
 
-        // ===============================
-        // ADMIN DASHBOARD
-        // ===============================
+        
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index(string searchString, string statusFilter)
         {
@@ -55,9 +53,7 @@ namespace CulturaSphere.Controllers
             return View(list);
         }
 
-        // ===============================
-        // MEMBER VIEW
-        // ===============================
+        
         [Authorize]
         public async Task<IActionResult> MyInquiries()
         {
@@ -72,9 +68,7 @@ namespace CulturaSphere.Controllers
             return View(inquiries);
         }
 
-        // ===============================
-        // VIEW DETAILS
-        // ===============================
+     
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int? id)
         {
@@ -90,9 +84,7 @@ namespace CulturaSphere.Controllers
             return View(inquiry);
         }
 
-        // ===============================
-        // CREATE INQUIRY (PUBLIC)
-        // ===============================
+        
         [AllowAnonymous]
         public IActionResult Create()
         {
@@ -125,18 +117,13 @@ namespace CulturaSphere.Controllers
             return View(inquiry);
         }
 
-        // ===============================
-        // THANK YOU PAGE
-        // ===============================
         [AllowAnonymous]
         public IActionResult ThankYou()
         {
             return View();
         }
 
-        // ===============================
-        // ADMIN RESPONSE
-        // ===============================
+        
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -172,9 +159,7 @@ namespace CulturaSphere.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // ===============================
-        // DELETE
-        // ===============================
+        
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {

@@ -20,11 +20,10 @@ namespace CulturaSphere.Models
         [StringLength(20)]
         public string TransactionId { get; set; }
 
-        // Store only last 4 digits
         [StringLength(4)]
         public string? CardNumber { get; set; }
 
-        // Never store CVV
+      
         public string? CVV { get; set; }
 
         public DateTime PaymentDate { get; set; } = DateTime.Now;

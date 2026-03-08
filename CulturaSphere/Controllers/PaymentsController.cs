@@ -19,9 +19,6 @@ namespace CulturaSphere.Controllers
             _context = context;
         }
 
-        // ======================================
-        // GET: Payment Page
-        // ======================================
         public async Task<IActionResult> Create(int bookingId)
         {
             var booking = await _context.Bookings
@@ -38,9 +35,6 @@ namespace CulturaSphere.Controllers
             return View(booking);
         }
 
-        // ======================================
-        // POST: Process Payment
-        // ======================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -79,7 +73,7 @@ namespace CulturaSphere.Controllers
                 return View(booking);
             }
 
-            // Generate transaction ID
+            
             var transactionId = Guid.NewGuid().ToString()
                 .Replace("-", "")
                 .Substring(0, 10)
@@ -91,14 +85,14 @@ namespace CulturaSphere.Controllers
                 Amount = booking.TotalAmount,
                 PaymentMethod = "Credit Card",
                 TransactionId = transactionId,
-                CardNumber = cardNumber.Substring(cardNumber.Length - 4), // store last 4 digits only
-                CVV = null, // never store CVV
+                CardNumber = cardNumber.Substring(cardNumber.Length - 4), 
+                CVV = null, 
                 PaymentDate = DateTime.Now
             };
 
             _context.Payments.Add(payment);
 
-            // Update booking status
+   
             booking.Status = "Confirmed";
 
             await _context.SaveChangesAsync();
@@ -106,9 +100,7 @@ namespace CulturaSphere.Controllers
             return RedirectToAction("Receipt", new { bookingId = bookingId });
         }
 
-        // ======================================
-        // Receipt Page
-        // ======================================
+        
         public async Task<IActionResult> Receipt(int bookingId)
         {
             var booking = await _context.Bookings

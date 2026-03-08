@@ -17,14 +17,12 @@ namespace CulturaSphere.Models
 
         public DateTime ReviewDate { get; set; } = DateTime.Now;
 
-        // Foreign Key → Event
+        
         [Required]
         public int EventId { get; set; }
 
-        // 🔥 MUST BE NULLABLE
         public Event? Event { get; set; }
 
-        // Foreign Key → Identity User
         public string? UserId { get; set; }
     }
 }

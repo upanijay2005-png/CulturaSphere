@@ -19,9 +19,7 @@ namespace CulturaSphere.Controllers
             _context = context;
         }
 
-        // ==========================================
-        // LIST + SEARCH EVENTS
-        // ==========================================
+       
         public async Task<IActionResult> Index(
             string searchString,
             int? categoryId,
@@ -78,9 +76,7 @@ namespace CulturaSphere.Controllers
                 .ToListAsync());
         }
 
-        // ==========================================
-        // EVENT DETAILS
-        // ==========================================
+   
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -108,9 +104,6 @@ namespace CulturaSphere.Controllers
             return View(eventItem);
         }
 
-        // ==========================================
-        // ADMIN CREATE
-        // ==========================================
         [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
@@ -139,9 +132,8 @@ namespace CulturaSphere.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // ==========================================
-        // AUTO SEAT CREATION
-        // ==========================================
+    
+     
         private async Task EnsureSeatTypesExist(int eventId)
         {
             var eventItem = await _context.Events.FindAsync(eventId);

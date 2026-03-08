@@ -24,9 +24,7 @@ namespace CulturaSphere.Controllers
             _userManager = userManager;
         }
 
-        // =====================================
-        // GET: Book Ticket
-        // =====================================
+       
         public async Task<IActionResult> Create(int eventId)
         {
             var eventItem = await _context.Events
@@ -39,9 +37,6 @@ namespace CulturaSphere.Controllers
             return View(eventItem);
         }
 
-        // =====================================
-        // POST: Create Booking (SAFE VERSION)
-        // =====================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(int eventId, int seatTypeId, int quantity)
@@ -59,7 +54,7 @@ namespace CulturaSphere.Controllers
             if (seatType == null)
                 return NotFound();
 
-            // 🚨 Prevent Overbooking
+           
             if (seatType.AvailableSeats < quantity)
             {
                 TempData["Error"] = "Not enough seats available.";
@@ -72,7 +67,6 @@ namespace CulturaSphere.Controllers
 
             try
             {
-                // Create Booking
                 var booking = new Booking
                 {
                     EventId = eventId,
@@ -85,7 +79,7 @@ namespace CulturaSphere.Controllers
                 _context.Bookings.Add(booking);
                 await _context.SaveChangesAsync();
 
-                // Create Ticket
+              
                 var ticket = new Ticket
                 {
                     BookingId = booking.BookingId,
@@ -95,7 +89,6 @@ namespace CulturaSphere.Controllers
 
                 _context.Tickets.Add(ticket);
 
-                // Deduct Seats
                 seatType.AvailableSeats -= quantity;
 
                 await _context.SaveChangesAsync();
@@ -112,9 +105,7 @@ namespace CulturaSphere.Controllers
             }
         }
 
-        // =====================================
-        // MY BOOKING HISTORY
-        // =====================================
+        
         public async Task<IActionResult> MyBookings()
         {
             var user = await _userManager.GetUserAsync(User);

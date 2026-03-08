@@ -23,21 +23,17 @@ namespace CulturaSphere.Models
         [Range(0, int.MaxValue)]
         public int AvailableSeats { get; set; }
 
-        // Computed Property (Not stored in DB)
         [NotMapped]
         public bool IsSoldOut => AvailableSeats <= 0;
 
-        // Computed Property for availability percentage
         [NotMapped]
         public double AvailabilityPercentage =>
             TotalSeats == 0 ? 0 :
             ((double)AvailableSeats / TotalSeats) * 100;
 
-        // Foreign Key → Event
         [Required]
         public int EventId { get; set; }
 
-        // 🔥 MUST BE NULLABLE
         public Event? Event { get; set; }
     }
 }

@@ -24,7 +24,7 @@ namespace CulturaSphere.Controllers
             _userManager = userManager;
         }
 
-        // VIEW USER PREFERENCES
+        
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(User);
@@ -37,7 +37,7 @@ namespace CulturaSphere.Controllers
             return View(preferences);
         }
 
-        // SHOW CREATE FORM
+        
         public IActionResult Create()
         {
             ViewBag.Categories = new SelectList(
@@ -48,7 +48,7 @@ namespace CulturaSphere.Controllers
             return View();
         }
 
-        // SAVE PREFERENCE
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(int categoryId)
@@ -73,7 +73,7 @@ namespace CulturaSphere.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // DELETE PREFERENCE
+       
         public async Task<IActionResult> Delete(int id)
         {
             var preference = await _context.UserPreferences.FindAsync(id);

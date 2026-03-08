@@ -23,9 +23,7 @@ namespace CulturaSphere.Controllers
             _userManager = userManager;
         }
 
-        // ================================
-        // GET: Reviews/Create
-        // ================================
+       
         public IActionResult Create(int eventId)
         {
             var review = new Review
@@ -36,9 +34,7 @@ namespace CulturaSphere.Controllers
             return View(review);
         }
 
-        // ================================
-        // POST: Reviews/Create
-        // ================================
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Review review)
@@ -60,9 +56,7 @@ namespace CulturaSphere.Controllers
             return RedirectToAction("Details", "Events", new { id = review.EventId });
         }
 
-        // ================================
-        // POST: Reviews/Delete
-        // ================================
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id, int eventId)
@@ -74,7 +68,7 @@ namespace CulturaSphere.Controllers
 
             var user = await _userManager.GetUserAsync(User);
 
-            // Only review owner or Admin can delete
+        
             if (review.UserId != user.Id && !User.IsInRole("Admin"))
                 return Forbid();
 

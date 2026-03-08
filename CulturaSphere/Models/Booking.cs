@@ -17,17 +17,15 @@ namespace CulturaSphere.Models
         [StringLength(50)]
         public string Status { get; set; }
 
-        // FK → Event
         public int EventId { get; set; }
         public Event Event { get; set; }
 
-        // FK → Identity User
         public string UserId { get; set; }
 
-        // Navigation
+        
         public ICollection<Ticket> Tickets { get; set; }
 
-        // 🔥 ADD THIS
+        
         public Payment Payment { get; set; }
     }
 }
